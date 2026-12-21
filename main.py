@@ -1,17 +1,17 @@
-from pathlib import Path
-from os import environ
+from os import environ, makedirs
+from os.path import join
 
-TEXT = "Sorry I'm late — Rudolph saw a 'free carrots' sign, and legally I had to let him investigate."
+APOLOGY = "Sorry I'm late — Rudolph saw a 'free carrots' sign, and legally I had to let him investigate."
 
 
-def emit() -> str:
-    target = environ.get("MAKEFUN_OUTPUT_DIR", "")
-    if target:
-        folder = Path(target)
-        folder.mkdir(parents=True, exist_ok=True)
-        (folder / "entry.txt").write_text(TEXT + chr(10), encoding="utf-8")
-    return TEXT.strip()
+def send() -> str:
+    out = environ.get("MAKEFUN_OUTPUT_DIR", "")
+    if out:
+        makedirs(out, exist_ok=True)
+        with open(join(out, "entry.txt"), "w", encoding="utf-8") as fh:
+            fh.write(APOLOGY + "\n")
+    return APOLOGY.strip()
 
 
 if __name__ == "__main__":
-    print(emit())
+    print(send())
